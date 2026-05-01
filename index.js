@@ -11,6 +11,7 @@ app.get("/", (req, res) => {
   res.send("Server Running");
 });
 
+//2. 
 app.get("/users", (req, res) => res.json(users));
 
 app.post("/users", (req, res) => {
@@ -38,4 +39,26 @@ app.delete("/users/:id", (req, res) => {
 
 app.listen(PORT, () => {
   console.log("Server running on port 3000");
+});
+
+
+app.use((req, res, next) => {
+  const currentTime = new Date().toLocaleString();
+  console.log(`Request received at: ${currentTime}`);
+  console.log(`${req.method} ${req.url}`);
+  next();
+});
+
+app.post("/login", (req, res) => {
+  const { email, password } = req.body;
+
+  if (email === "admin@gmail.com" && password === "1234")
+    return res.send("Login Success");
+
+  res.send("Invalid Credentials");
+});
+
+const response = (message) => ({
+  message,
+  time: new Date().toLocaleString(),
 });
